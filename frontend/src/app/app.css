@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f4f5f6;
+  color: #23272b;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1, h2 {
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+section {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid #d8dce0;
+  border-radius: 6px;
+  background: white;
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+input, button {
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid #929aa2;
+}
+
+button {
+  border: 1px solid #303840;
+  background: #303840;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.mensaje, .error {
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+}
+
+.mensaje {
+  color: #215e3a;
+}
+
+.error {
+  color: #922b25;
+}
+
+.contenedor-tabla {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th, td {
+  padding: 0.65rem;
+  border: 1px solid #d8dce0;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+th {
+  background: #edf0f2;
+}
+
+.importe {
+  white-space: nowrap;
+}
+
+.advertencia {
+  border: 2px solid #d97706;
+}
+
+.texto-advertencia {
+  display: block;
+  margin-top: 0.25rem;
+  color: #854000;
+  font-weight: 600;
+}

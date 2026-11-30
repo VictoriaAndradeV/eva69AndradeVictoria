@@ -14,7 +14,7 @@ function registrarReserva(datos) {
     return { error: 'Código, huésped y alojamiento son campos obligatorios' };
   }
 
-  codigo = codigo_confirmacion.trim();
+  codigo = codigo.trim();
   huesped = huesped.trim();
   alojamiento = alojamiento.trim();
 

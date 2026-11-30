@@ -1,85 +1,86 @@
 <main>
-  <h1>Reservas de alojamiento</h1>
+	<h1>Reservas de alojamiento</h1>
 
-  <section aria-labelledby="titulo-registro">
-    <h2 id="titulo-registro">Registro de reserva</h2>
+	<section aria-labelledby="titulo-registro">
+		<h2 id="titulo-registro">Registro de reserva</h2>
 
-    <form #formulario="ngForm" ngNativeValidate (ngSubmit)="registrarReserva(formulario)">
-      <fieldset [disabled]="registrando()">
-        <div>
-          <label for="codigo">Código de reserva</label>
-          <input id="codigo" name="codigo" [(ngModel)]="codigo" required />
-        </div>
-        <div>
-          <label for="huesped">Nombre del huésped</label>
-          <input id="huesped" name="huesped" [(ngModel)]="huesped" required />
-        </div>
-        <div>
-          <label for="alojamiento">Nombre del alojamiento</label>
-          <input id="alojamiento" name="alojamiento" [(ngModel)]="alojamiento" required />
-        </div>
-        <div>
-          <label for="noches">Número de noches</label>
-          <input id="noches" name="noches" type="number" [(ngModel)]="noches" required min="1" step="1" />
-        </div>
-        <div>
-          <label for="tarifaNoche">Tarifa por noche (USD)</label>
-          <input id="tarifaNoche" name="tarifaNoche" type="number" [(ngModel)]="tarifaNoche" required min="0" step="0.01" />
-        </div>
-      </fieldset>
+		<form #formulario="ngForm" ngNativeValidate (ngSubmit)="registrarReserva(formulario)">
+			<fieldset [disabled]="registrando()">
+				<div>
+					<label for="codigo">Código de reserva</label>
+					<input id="codigo" name="codigo" [(ngModel)]="codigo" required />
+				</div>
+				<div>
+					<label for="huesped">Nombre del huésped</label>
+					<input id="huesped" name="huesped" [(ngModel)]="huesped" required />
+				</div>
+				<div>
+					<label for="alojamiento">Nombre del alojamiento</label>
+					<input id="alojamiento" name="alojamiento" [(ngModel)]="alojamiento" required />
+				</div>
+				<div>
+					<label for="noches">Número de noches</label>
+					<input id="noches" name="noches" type="number" [(ngModel)]="noches" required min="1" step="1" />
+				</div>
+				<div>
+					<label for="tarifaNoche">Tarifa por noche (USD)</label>
+					<input id="tarifaNoche" name="tarifaNoche" type="number" [(ngModel)]="tarifaNoche" required min="0"
+						step="0.01" />
+				</div>
+			</fieldset>
 
-      <button type="submit" [disabled]="registrando() || cargando()">Registrar reserva</button>
-    </form>
+			<button type="submit" [disabled]="registrando() || cargando()">Registrar reserva</button>
+		</form>
 
-    @if (mensaje()) {
-      <p class="mensaje" role="status">{{ mensaje() }}</p>
-    }
-    @if (mensajeError()) {
-      <p class="error" role="alert">{{ mensajeError() }}</p>
-    }
-  </section>
+		@if (mensaje()) {
+		<p class="mensaje" role="status">{{ mensaje() }}</p>
+		}
+		@if (mensajeError()) {
+		<p class="error" role="alert">{{ mensajeError() }}</p>
+		}
+	</section>
 
-  <section aria-labelledby="titulo-listado">
-    <h2 id="titulo-listado">Reservas registradas</h2>
+	<section aria-labelledby="titulo-listado">
+		<h2 id="titulo-listado">Reservas registradas</h2>
 
-    <div class="contenedor-tabla">
-      <table aria-labelledby="titulo-listado">
-        <thead>
-          <tr>
-            <th scope="col">Código</th>
-            <th scope="col">Huésped</th>
-            <th scope="col">Alojamiento</th>
-            <th scope="col">Noches</th>
-            <th scope="col">Tarifa por noche</th>
-            <th scope="col">Total</th>
-            <th scope="col">Código de confirmación</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (reserva of reservas(); track reserva.codigo) {
-            <tr [class.advertencia]="reserva.total > 500">
-              <td>{{ reserva.codigo }}</td>
-              <td>{{ reserva.huesped }}</td>
-              <td>{{ reserva.alojamiento }}</td>
-              <td>{{ reserva.noches }}</td>
-              <td class="importe">USD {{ reserva.tarifa_noche | number: '1.2-2' }}</td>
-              <td>
-                <span class="importe">USD {{ reserva.total | number: '1.2-2' }}</span>
-                @if (reserva.total > 500) {
-                  <span class="texto-advertencia">
-                    <span aria-hidden="true">⚠</span> Advertencia: reserva superior a USD 500
-                  </span>
-                }
-              </td>
-              <td>{{ reserva.codigo_confirmacion }}</td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="7">{{ cargando() ? 'Cargando reservas…' : 'No hay reservas para mostrar.' }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  </section>
+		<div class="contenedor-tabla">
+			<table aria-labelledby="titulo-listado">
+				<thead>
+					<tr>
+						<th scope="col">Código</th>
+						<th scope="col">Huésped</th>
+						<th scope="col">Alojamiento</th>
+						<th scope="col">Noches</th>
+						<th scope="col">Tarifa por noche</th>
+						<th scope="col">Total</th>
+						<th scope="col">Código de confirmación</th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (reserva of reservas(); track reserva.codigo) {
+					<tr [class.advertencia]="reserva.total > 500">
+						<td>{{ reserva.codigo }}</td>
+						<td>{{ reserva.huesped }}</td>
+						<td>{{ reserva.alojamiento }}</td>
+						<td>{{ reserva.noches }}</td>
+						<td class="importe">USD {{ reserva.tarifa_noche | number: '1.2-2' }}</td>
+						<td>
+							<span class="importe">USD {{ reserva.total | number: '1.2-2' }}</span>
+							@if (reserva.total > 500) {
+							<span class="texto-advertencia">
+								<span aria-hidden="true">⚠</span> Advertencia: reserva superior a USD 500
+							</span>
+							}
+						</td>
+						<td>{{ reserva.codigo_confirmacion }}</td>
+					</tr>
+					} @empty {
+					<tr>
+						<td colspan="7">{{ cargando() ? 'Cargando reservas…' : 'No hay reservas para mostrar.' }}</td>
+					</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</section>
 </main>

@@ -8,7 +8,14 @@ app.use(cors({ origin: 'http://localhost:4200' }));
 app.use(express.json());
 
 try {
-  require('./base_datos/conexion');
+  app.use('/reservas', require('./controladores/reservas'));
+  app.use((error, peticion, respuesta, siguiente) => {
+    if (error.type === 'entity.parse.failed') {
+      return respuesta.status(400).json({ error: 'El cuerpo de la petición debe ser JSON válido.' });
+    }
+    siguiente(error);
+  });
+
   app.listen(puerto, (error) => {
     if (error) {
       console.error('No se pudo iniciar el servidor.', error.message);
